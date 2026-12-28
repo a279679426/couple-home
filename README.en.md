@@ -1,17 +1,23 @@
-# couple-home
+# Couple Home
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Private shared home for couples.**
+Share a private timeline of anniversaries, photos, moods and letters to your future selves. Each partner can record a separate mood for the same day.
 
-Run the application with a fresh local database and fictional example content.
+## Check the data model
 
-## Getting started
+Run the domain tests with Node.js 22.18+ before setting up accounts or a database.
 
-Follow the local setup and database instructions in the original guide.
+```sh
+node --test tests/home-domain.test.mjs
+```
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+The suite contains ten tests. Inspect the backup merge case to see how it fills missing records while preserving newer shared data.
 
-## Project entry point
+## Usage notes
 
-[package.json](package.json)
+The build expects `deploy/node/environment.example`, which is absent. Restore it, then run `pnpm install --frozen-lockfile`, `pnpm run build:node` and `pnpm run start:node`. Set both passwords at first launch and keep backups and photos private.
+
+## Files and resources
+
+[tests/home-domain.test.mjs](tests/home-domain.test.mjs) · [server/backup.mjs](server/backup.mjs) · [scripts/build-node.mjs](scripts/build-node.mjs) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Detailed guide (Chinese)](GUIDE.zh-CN.md)
